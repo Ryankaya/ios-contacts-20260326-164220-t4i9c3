@@ -1,0 +1,37 @@
+name: ios-contacts-20260326-164220-t4i9c3
+options:
+  createIntermediateGroups: true
+
+targets:
+  ContactCompass:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryankaya.ioscontacts20260326164220t4i9c3
+        PRODUCT_NAME: ContactCompass
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Contact Compass
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSContactsUsageDescription: Contact Compass needs access to read and display your contacts for this demo.
+    scheme:
+      testTargets:
+        - ContactCompassTests
+
+  ContactCompassTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ContactCompass
+    settings:
+      base:
+        SWIFT_VERSION: 5.0
+        GENERATE_INFOPLIST_FILE: YES
